@@ -1,4 +1,5 @@
 from pydantic import BaseModel, field_validator
+from typing import List
 
 class PlayerResponse(BaseModel):
     name: str
@@ -13,5 +14,9 @@ class PlayerResponse(BaseModel):
         if v < 0:
             raise ValueError("PPG must be positive")
         return v
-
+    
+class PlayerListResponse(BaseModel):
+    results: List[PlayerResponse]
+    total: int
+    page: int
 
